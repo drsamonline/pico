@@ -1,5 +1,11 @@
 # pico
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="pico — A personal automation engine on the Python standard library alone: 66 rules, four risk tiers, universal undo, and an optional model that may only propose a command — never run one." width="100%">
+</p>
+<!-- visual:end -->
+
 <p>
   <img alt="licence: PolyForm Noncommercial 1.0.0" src="docs/assets/badge-licence.svg">
   <img alt="python 3.8+" src="docs/assets/badge-python.svg">
@@ -172,7 +178,6 @@ The package is split by responsibility, so no single file has to be small:
 | `pico/cmd_time.py` | 1,462 | clock, timer, reminder, calc, convert |
 | `pico/cmd_money.py` | 868 | the expense log |
 | `pico/__init__.py` | 129 | exports |
-
 
 ## Install
 
