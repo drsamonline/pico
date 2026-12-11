@@ -6,7 +6,7 @@ Three layers, one entry point.
                        ~/.pico/  (state, ledger, packs/, templates/)
                                     │
       ┌──────────────┬──────────────┼───────────────┬──────────────┐
-   CLI / REPL     Web console    Telegram        Scheduler      (future)
+   CLI / REPL     Web console    Telegram        Scheduler
       └──────────────┴──────────────┴───────────────┴──────────────┘
                                     │
                             Engine.handle(text)
@@ -16,6 +16,16 @@ Three layers, one entry point.
 Open [`architecture.excalidraw`](architecture.excalidraw) in Excalidraw to move the boxes around;
 it is a scene, not a picture.
 ```
+
+The four front ends above are all present. The **scheduler** is `packs/schedule.py` — persistent
+daily jobs (`daily HH:MM CMD`, `jobs`, `unjob N`) that fire while pico runs, with inverse handlers
+so a job can be undone and a `LAST` heartbeat that `doctor` reads. This diagram said
+`Scheduler (future)` until 2026-12-11; the pack had shipped and nothing else in the tree agreed
+with the diagram.
+
+What a scheduled job still is **not**: a pipeline. One job is one command, with no dependency
+ordering, no parallel steps and no retry policy of its own. That is the shape a scheduler like
+`tasklet` would add, and it is not here.
 
 `Engine.handle()` is the only way in. The CLI, the console and the Telegram bridge all call it and
 nothing else. Front-ends hold no business logic.
