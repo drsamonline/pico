@@ -216,3 +216,11 @@ code lives:
 | `tools/doc_consistency.py` | every number quoted in the docs |
 | `tools/budget.py` | growth against a recorded baseline, 10% tolerance |
 | `tools/contrast.py` | the console palette against WCAG AA, 14 pairs |
+
+## Decisions recorded
+
+- **Structured data, 2026-12-16 (P3-04):** extend the existing rule model; do not adopt a
+  nushell-style table language. The verbs in `docs/COMMANDS.md` already are a structured-data
+  pipeline, and each carries a row cap and a read-only guarantee that a general pipeline language
+  would have to re-implement. Reasoning, the alternatives and what would change the decision:
+  [`DECISION-STRUCTURED-DATA.md`](DECISION-STRUCTURED-DATA.md).
