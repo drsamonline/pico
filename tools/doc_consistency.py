@@ -16,7 +16,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-DOCS = ["README.md", "PROJECT_OVERVIEW.md", "docs/index.html"]
+# The card is a surface too: its alt text, aria-label and <title> all quote the rule
+# count, and on 2026-12-16 the README said 114 while the card still said 66.
+DOCS = ["README.md", "PROJECT_OVERVIEW.md", "docs/index.html",
+        "assets/readme/card.svg"]
 
 
 def measure():
