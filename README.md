@@ -2,7 +2,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="pico: A personal automation engine on the Python standard library alone: 66 rules, four risk tiers, universal undo, and an optional model that may only propose a command - never run one." width="100%">
+  <img src="assets/readme/card.svg" alt="pico: A personal automation engine on the Python standard library alone: 114 rules, four risk tiers, universal undo, and an optional model that may only propose a command - never run one." width="100%">
 </p>
 <!-- visual:end -->
 
