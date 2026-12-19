@@ -16,7 +16,12 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-DOCS = ["README.md", "PROJECT_OVERVIEW.md", "docs/index.html"]
+# The README card is a document too: it is an <img> whose aria-label, <title> and two
+# visible <text> lines spell the rule count, so on 2026-12-19 the picture at the top of
+# the README said "66 rules" while the text under it said 114, and this gate read only
+# the three files below. It reads the card now: the card is what a reader sees first and
+# it is the copy nobody edits by hand.
+DOCS = ["README.md", "PROJECT_OVERVIEW.md", "docs/index.html", "assets/readme/card.svg"]
 
 
 def measure():
@@ -70,6 +75,11 @@ def check(docs, facts, verbose):
         if not path.exists():
             continue
         text = path.read_text(encoding="utf-8")
+        if name.endswith(".svg"):
+            # A card spells its sentence across several <text> elements, so the
+            # words are only adjacent once the tags are gone: "alone: 114" and
+            # "rules, four risk tiers" are one line to a reader and two to a regex.
+            text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))
 
         # the version appears as v1.2.3, 1.2.3, or alt="version 1.2.3"
         for found in set(re.findall(r"\bv(\d+\.\d+\.\d+)\b", text)) | \
