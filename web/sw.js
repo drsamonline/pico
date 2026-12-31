@@ -1,6 +1,10 @@
 /* pico service worker — cache the shell so the console opens offline. */
-const CACHE = "pico-1.43.0";
-const SHELL = ["./app.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const CACHE = "pico-1.43.1";
+const SHELL = ["./app.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
+  // the landing page index.html loads these; they were not in the shell
+  "./index.html", "./screenshot.png", "./screenshot-mobile.png",
+  "./assets/badge-deps.svg", "./assets/badge-licence.svg", "./assets/badge-offline.svg",
+  "./assets/badge-python.svg", "./assets/badge-tests.svg", "./assets/badge-version.svg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
